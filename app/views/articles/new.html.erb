@@ -3,34 +3,18 @@
     <div>
         <%= form.label :title %><br>
         <%= form.text_field :title %>
+        <% @article.errors.full_messages_for(:titles).each do |message| %>
+          <div><%= message %></div>
+        <%end%>
     </div>
     <div>
         <%= form.label :body %><br>
         <%= form.text_area :body %>
+        <%= @article.errors.full_messages_for(:budy).each do |message| %>
+          <%= message %>
+        <% end %>
     </div>
     <div>
         <%= form.submit %>
     </div>
 <% end %>
-
-<!-- Form_builder конвертирует код выше в код ниже
-
-<form action="/articles" accept-charset="UTF-8" method="post">
-  <input type="hidden" name="authenticity_token" value="...">
-
-  <div>
-    <label for="article_title">Title</label><br>
-    <input type="text" name="article[title]" id="article_title">
-  </div>
-
-  <div>
-    <label for="article_body">Body</label><br>
-    <textarea name="article[body]" id="article_body"></textarea>
-  </div>
-
-  <div>
-    <input type="submit" name="commit" value="Create Article" data-disable-with="Create Article">
-  </div>
-</form>
-
- -->
